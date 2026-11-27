@@ -32,6 +32,7 @@
  */
 package identity.plus.api.communication;
 
+import java.math.BigInteger;
 import java.util.Collections;
 import java.util.Map;
 import java.util.TreeMap;
@@ -54,7 +55,8 @@ import identity.plus.api.json.Json_Codec;
 public record Simple_Response(
         Outcome outcome,
         String message,
-        Map<String, String> custom
+        Map<String, String> custom,
+        BigInteger authorizing_certificate
 ) implements API_Response {
 
     /**
@@ -66,12 +68,16 @@ public record Simple_Response(
         custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
     }
 
+    public Simple_Response(Outcome outcome, BigInteger authorizing_certificate) {
+        this(outcome, null, null, authorizing_certificate);
+    }
+
     public Simple_Response(Outcome outcome) {
-        this(outcome, null, null);
+        this(outcome, null, null, null);
     }
 
     public Simple_Response(Outcome outcome, String message) {
-        this(outcome, message, null);
+        this(outcome, message, null, null);
     }
 
     public static Simple_Response from_json(JsonObject object) {

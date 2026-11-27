@@ -185,6 +185,7 @@ public class Identity_Plus_API {
             else try {
                 // the validation has not yet been done, let's do that
                 API_Response idp_response = api_channel.get(new Identity_Inquiry(serial_number, null, Identity_Plus_Utils.client_IP_address(request)));
+                System.out.println("-- response --> " + idp_response);
                 update_cached_profile(idp_response);
             }
             catch(IOException e){
