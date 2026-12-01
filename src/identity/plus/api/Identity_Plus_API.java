@@ -209,7 +209,7 @@ public class Identity_Plus_API {
             // bind it to the session so that we don't have to issue another request on this session
 
             this.identity_profile = (Identity_Profile)idp_response;
-            set_session_variable(SERIAL_NO_SESSION_KEY + "/profile", this.identity_profile.to_json());
+            set_session_variable(SERIAL_NO_SESSION_KEY + "/profile", this.identity_profile.to_json_v1());
         }
     }
 
@@ -476,12 +476,13 @@ public class Identity_Plus_API {
         tokes_of_trust_as_of_yet = Math.min(tokes_of_trust_as_of_yet, 2500); // do not put more than 2500 points, the max amount that can be gathered on one site is 10000
         tokes_of_trust_as_of_yet = Math.max(10, tokes_of_trust_as_of_yet); // do not put less than 10 point. Being a user means trust
         API_Response response = api_channel.put(new Local_User_Information(
-                                    null,
+                                    serial_number,
                                     serial_number,
                                     local_user_uid, 
                                     new BigInteger(String.valueOf(account_age_in_days)), 
-                                    new BigInteger(String.valueOf(tokes_of_trust_as_of_yet))
-                        ));
+                                    new BigInteger(String.valueOf(tokes_of_trust_as_of_yet)),
+                                    null)
+                        );
 
         update_cached_profile(response);
     }
@@ -499,11 +500,12 @@ public class Identity_Plus_API {
         tokes_of_trust_as_of_yet = Math.min(tokes_of_trust_as_of_yet, 2500); // do not put more than 2500 points, the max amount that can be gathered on one site is 10000
         tokes_of_trust_as_of_yet = Math.max(10, tokes_of_trust_as_of_yet); // do not put less than 10 point. Being a user means trust
         API_Response response = api_channel.put(new Local_User_Information(
-                                    null,
+                                    "+",
                                     "+",
                                     local_user_uid, 
                                     new BigInteger(String.valueOf(account_age_in_days)), 
-                                    new BigInteger(String.valueOf(tokes_of_trust_as_of_yet))
+                                    new BigInteger(String.valueOf(tokes_of_trust_as_of_yet)),
+                                    null
                         ));
 
         update_cached_profile(response);

@@ -32,12 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -49,23 +46,12 @@ import identity.plus.api.json.Json_Codec;
  *
  * @author Stefan Harsan Farr
  */
-public record Identity_Revocation_Request(
-        String serial_number,
-        Map<String, String> custom
-) implements API_Request {
+public record Identity_Revocation_Request(String serial_number) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Identity_Revocation_Request.class);
-
-    public Identity_Revocation_Request {
-        custom = API_Object.custom_of(custom);
-    }
-
-    public Identity_Revocation_Request(String serial_number) {
-        this(serial_number, null);
-    }
 
     public static Identity_Revocation_Request from_json(JsonObject object) {
         return Json_Codec.decode(Identity_Revocation_Request.class, object);

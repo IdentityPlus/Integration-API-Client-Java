@@ -32,13 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-import java.util.Objects;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 import identity.plus.api.json.Secrets;
@@ -59,24 +55,12 @@ import identity.plus.api.json.Secrets;
  */
 public record User_Secret(
         String local_user_name,
-        String secret,
-        Map<String, String> custom
-) implements API_Request {
+        String secret) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(User_Secret.class);
-
-    public User_Secret {
-        custom = API_Object.custom_of(custom);
-    }
-
-    public User_Secret(String local_user_name, String secret) {
-        this(Objects.requireNonNull(local_user_name, "User name must be specified"),
-             secret == null ? "" : secret,
-             null);
-    }
 
     public static User_Secret from_json(JsonObject object) {
         return Json_Codec.decode(User_Secret.class, object);

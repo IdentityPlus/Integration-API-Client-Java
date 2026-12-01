@@ -316,7 +316,7 @@ public class API_Channel {
 
         API_Response[] response = {null};
         
-        HTTPS_Utils.call(endpoint, method.name(), new String[]{"Content-Type: application/json", "User-Agent: Identity + API Client"}, api_request != null ? api_request.to_json() : "", tls_context,  (int code, InputStream body) -> {
+        HTTPS_Utils.call(endpoint, method.name(), new String[]{"Content-Type: application/json", "User-Agent: Identity + API Client"}, api_request != null ? api_request.to_json_v1() : "", tls_context,  (int code, InputStream body) -> {
                 JsonReader reader = Json.createReader(body);
                 JsonObject jsso = reader.readObject();
                 response[0] = decode_response(jsso);
@@ -372,7 +372,7 @@ public class API_Channel {
     public String anonymous_id_retrival_endpoint(String return_url){
         try{
             Redirect_Request extraction = new Redirect_Request(return_url);
-            byte[] retrival_bytes = extraction.to_json().getBytes("UTF-8");
+            byte[] retrival_bytes = extraction.to_json_v1().getBytes("UTF-8");
             if(retrival_bytes.length > 245) throw new RuntimeException("Return URL is too long. Instead of adding a long query, you can store the query in session variable and append pass the variable's id to the request.");
             
             StringBuilder sb = new StringBuilder(endpoint + "/anonymous-id?api=");
@@ -403,7 +403,7 @@ public class API_Channel {
     public String certificate_validation_endpoint(String return_url){
         try{
             Redirect_Request extraction = new Redirect_Request(return_url);
-            byte[] retrival_bytes = extraction.to_json().getBytes("UTF-8");
+            byte[] retrival_bytes = extraction.to_json_v1().getBytes("UTF-8");
             if(retrival_bytes.length > 245) throw new RuntimeException("Return URL is too long. Instead of adding a long query, you can store the query in session variable and append pass the variable's id to the request.");
             
             String endpoint = this.endpoint.replace("api.", "selfauthority.");

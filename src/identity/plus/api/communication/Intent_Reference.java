@@ -32,11 +32,6 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.Objects;
-import java.util.TreeMap;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
@@ -60,30 +55,17 @@ public record Intent_Reference(
         Outcome outcome,
         String value,
         String subdomain,
-        String challenge,
-        Map<String, String> custom
+        String challenge
 ) implements API_Response {
 
+    public Intent_Reference(String value, String subdomain){
+            this(null, value, subdomain, null);
+    }
+    
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Intent_Reference.class);
-
-    public Intent_Reference {
-        custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
-    }
-
-    /**
-     * Creates an acknowledged intent reference. The second argument is written to both
-     * {@code subdomain} and {@code challenge}, as before.
-     */
-    public Intent_Reference(String value, String challenge_or_subdomain) {
-        this(Outcome.OK_0000_Acknowledged,
-             Objects.requireNonNull(value, "Intent reference must be specified"),
-             challenge_or_subdomain,
-             challenge_or_subdomain,
-             null);
-    }
 
     public static Intent_Reference from_json(JsonObject object) {
         return Json_Codec.decode(Intent_Reference.class, object);

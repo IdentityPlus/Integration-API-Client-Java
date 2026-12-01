@@ -33,13 +33,11 @@
 package identity.plus.api.communication;
 
 import java.math.BigInteger;
-import java.util.Map;
 
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Assurance;
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -73,41 +71,14 @@ public record Local_User_Information(
         String local_user_name,
         BigInteger local_user_age,
         BigInteger tokens_of_trust,
-        Identity_Assurance identity_assurance,
-        Map<String, String> custom
-) implements API_Request {
+        Identity_Assurance identity_assurance) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Local_User_Information.class);
 
-    public Local_User_Information {
-        tokens_of_trust    = tokens_of_trust == null ? BigInteger.ZERO : tokens_of_trust;
-        identity_assurance = identity_assurance == null ? Identity_Assurance.none : identity_assurance;
-        custom             = API_Object.custom_of(custom);
-    }
-
-    public Local_User_Information(String anonymous_id, String serial_number, String local_user_name,
-                                  BigInteger local_user_age, BigInteger tokens_of_trust) {
-        this(anonymous_id, serial_number, local_user_name, local_user_age, tokens_of_trust, null);
-    }
-
-    public Local_User_Information(String anonymous_id, String serial_number, String local_user_name,
-                                  BigInteger local_user_age, BigInteger tokens_of_trust, Identity_Assurance assurance) {
-        this(require(anonymous_id, serial_number, local_user_name), serial_number, local_user_name,
-             local_user_age, tokens_of_trust, assurance, null);
-    }
-
     public static Local_User_Information from_json(JsonObject object) {
         return Json_Codec.decode(Local_User_Information.class, object);
-    }
-
-    private static String require(String anonymous_id, String serial_number, String local_user_name) {
-        if (anonymous_id == null && serial_number == null)
-            throw new NullPointerException("Either serial_number or anonymous_id must be specified");
-        if (local_user_name == null)
-            throw new NullPointerException("local_user_name must be specified");
-        return anonymous_id;
     }
 }

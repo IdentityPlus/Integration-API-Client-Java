@@ -33,13 +33,11 @@
 package identity.plus.api.communication;
 
 import java.util.List;
-import java.util.Map;
 
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
 import identity.plus.api.Object_Of_Intrusion;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -67,26 +65,12 @@ public record Intrusion_Report(
         String intruder_ip_address,
         String intruded_url,
         List<String> intruding_request_headers,
-        String additional_information,
-        Map<String, String> custom
-) implements API_Request {
+        String additional_information) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Intrusion_Report.class);
-
-    public Intrusion_Report {
-        intruding_request_headers = intruding_request_headers == null ? List.of() : List.copyOf(intruding_request_headers);
-        custom = API_Object.custom_of(custom);
-    }
-
-    public Intrusion_Report(String offending_certificate_uid, Object_Of_Intrusion severity, String message,
-                            String request_ip_address, String visited_uri, List<String> request_headers,
-                            String additional_information) {
-        this(require(offending_certificate_uid, request_ip_address), severity, message, request_ip_address,
-             visited_uri, request_headers, additional_information, null);
-    }
 
     public static Intrusion_Report from_json(JsonObject object) {
         return Json_Codec.decode(Intrusion_Report.class, object);

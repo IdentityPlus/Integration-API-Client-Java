@@ -32,13 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-import java.util.Objects;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -60,29 +56,12 @@ import identity.plus.api.json.Json_Codec;
  *
  * @author Stefan Harsan Farr
  */
-public record Redirect_Request(
-        String return_url,
-        String salt,
-        Map<String, String> custom
-) implements API_Request {
+public record Redirect_Request(String return_url) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Redirect_Request.class);
-
-    public Redirect_Request {
-        custom = API_Object.custom_of(custom);
-    }
-
-    /**
-     * Creates a new Redirect_Request with a freshly generated 16 character salt.
-     */
-    public Redirect_Request(String return_url) {
-        this(Objects.requireNonNull(return_url, "return_url cannot be null"),
-             Identity_Plus_Utils.random_text(16),
-             null);
-    }
 
     public static Redirect_Request from_json(JsonObject object) {
         return Json_Codec.decode(Redirect_Request.class, object);

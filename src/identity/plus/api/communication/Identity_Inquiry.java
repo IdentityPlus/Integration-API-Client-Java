@@ -32,12 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -64,34 +61,18 @@ public record Identity_Inquiry(
         String service,
         String serial_number,
         String anonymous_id,
-        String ip_address,
-        Map<String, String> custom
-) implements API_Request {
+        String ip_address) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Identity_Inquiry.class);
 
-    public Identity_Inquiry {
-        custom = API_Object.custom_of(custom);
-    }
-
     public Identity_Inquiry(String serial_number, String anonymous_id, String ip_address) {
         this(null, serial_number, anonymous_id, ip_address);
     }
 
-    public Identity_Inquiry(String service, String serial_number, String anonymous_id, String ip_address) {
-        this(require(service, serial_number, anonymous_id), serial_number, anonymous_id, ip_address, null);
-    }
-
     public static Identity_Inquiry from_json(JsonObject object) {
         return Json_Codec.decode(Identity_Inquiry.class, object);
-    }
-
-    private static String require(String service, String serial_number, String anonymous_id) {
-        if (serial_number == null && anonymous_id == null)
-            throw new NullPointerException("Either serial_number or anonymous_id must be specified");
-        return service;
     }
 }

@@ -33,12 +33,10 @@
 package identity.plus.api.communication;
 
 import java.math.BigInteger;
-import java.util.Map;
 
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -75,9 +73,7 @@ public record Intent(
         String phone_number,
         BigInteger local_user_age,
         String return_url,
-        Boolean strict_massl,
-        Map<String, String> custom
-) implements API_Request {
+        Boolean strict_massl) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
@@ -93,26 +89,22 @@ public record Intent(
         phone_number    = blank(phone_number);
         return_url      = blank(return_url);
         local_user_age  = local_user_age == null ? BigInteger.ZERO : local_user_age;
-        custom          = API_Object.custom_of(custom);
     }
 
     public Intent(Intent_Type type) {
-        this(type, null, null, null, null, null, null, null, true, null);
+        this(type, null, null, null, null, null, null, null, true);
     }
 
-    public Intent(Intent_Type type, String local_user_name, String name, String email_address,
-                  String phone_number, String return_url, boolean strict_massl) {
-        this(type, null, local_user_name, name, email_address, phone_number, null, return_url, strict_massl, null);
+    public Intent(Intent_Type type, boolean mtls) {
+        this(type, null, null, null, null, null, null, null, mtls);
     }
 
-    public Intent(Intent_Type type, String local_user_name, String name, String email_address,
-                  String phone_number, BigInteger local_user_age, String return_url, boolean strict_massl) {
-        this(type, null, local_user_name, name, email_address, phone_number, local_user_age, return_url, strict_massl, null);
+    public Intent(Intent_Type type, String local_user_name, String name, String email_address, String phone_number, String return_url, boolean strict_massl) {
+        this(type, null, local_user_name, name, email_address, phone_number, null, return_url, strict_massl);
     }
 
-    public Intent(Intent_Type type, String service, String local_user_name, String name, String email_address,
-                  String phone_number, BigInteger local_user_age, String return_url, boolean strict_massl) {
-        this(type, service, local_user_name, name, email_address, phone_number, local_user_age, return_url, strict_massl, null);
+    public Intent(Intent_Type type, String local_user_name, String name, String email_address, String phone_number, BigInteger local_user_age, String return_url, boolean strict_massl) {
+        this(type, null, local_user_name, name, email_address, phone_number, local_user_age, return_url, strict_massl);
     }
 
     public static Intent from_json(JsonObject object) {

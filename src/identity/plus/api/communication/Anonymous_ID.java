@@ -32,11 +32,6 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.Objects;
-import java.util.TreeMap;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
@@ -67,27 +62,12 @@ public record Anonymous_ID(
         Outcome outcome,
         String anonymous_id,
         String serial_number,
-        String salt,
-        Map<String, String> custom
-) implements API_Response{
+        String salt) implements API_Response{
 
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Anonymous_ID.class);
-
-    public Anonymous_ID {
-        Objects.requireNonNull(anonymous_id, "anonymous_id cannot be null");
-        Objects.requireNonNull(serial_number, "serial_number cannot be null");
-        custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
-    }
-
-    /**
-     * Creates a new Anonymous_ID with a freshly generated 16 character salt.
-     */
-    public Anonymous_ID(Outcome outcome, String anonymous_id, String serial_number) {
-        this(outcome, anonymous_id, serial_number, Identity_Plus_Utils.random_text(16), null);
-    }
 
     public static Anonymous_ID from_json(JsonObject object) {
         return Json_Codec.decode(Anonymous_ID.class, object);

@@ -37,7 +37,6 @@ import java.util.Map;
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -63,10 +62,6 @@ public record Service_Identity_Request(
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Service_Identity_Request.class);
-
-    public Service_Identity_Request {
-        custom = API_Object.custom_of(custom);
-    }
 
     public Service_Identity_Request(String service_domain, Boolean force_renewal) {
         this(service_domain, force_renewal, null);

@@ -32,10 +32,6 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.TreeMap;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
@@ -54,22 +50,12 @@ import identity.plus.api.json.Json_Codec;
  */
 public record Reference_Number(
         Outcome outcome,
-        String value,
-        Map<String, String> custom
-) implements API_Response {
+        String value) implements API_Response {
 
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Reference_Number.class);
-
-    public Reference_Number {
-        custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
-    }
-
-    public Reference_Number(Outcome outcome, String value) {
-        this(outcome, value, null);
-    }
 
     public static Reference_Number from_json(JsonObject object) {
         return Json_Codec.decode(Reference_Number.class, object);

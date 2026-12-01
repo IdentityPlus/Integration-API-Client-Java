@@ -32,13 +32,10 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
 import identity.plus.api.Object_Of_Trust;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -63,23 +60,12 @@ public record Trust(
         String local_user_name,
         String serial_number,
         String anonymous_id,
-        Object_Of_Trust trust_type,
-        Map<String, String> custom
-) implements API_Request {
+        Object_Of_Trust trust_type) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Trust.class);
-
-    public Trust {
-        trust_type = trust_type == null ? Object_Of_Trust.random : trust_type;
-        custom     = API_Object.custom_of(custom);
-    }
-
-    public Trust(String local_user_name, String serial_number, String anonymous_id, Object_Of_Trust trust_type) {
-        this(require(local_user_name, anonymous_id), serial_number, anonymous_id, trust_type, null);
-    }
 
     public static Trust from_json(JsonObject object) {
         return Json_Codec.decode(Trust.class, object);

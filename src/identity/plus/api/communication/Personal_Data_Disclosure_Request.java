@@ -38,13 +38,11 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 import identity.plus.api.json.Secrets;
@@ -81,28 +79,13 @@ public record Personal_Data_Disclosure_Request(
         byte[] phone_number_sha_anchor,
         String pii_type,
         byte[] sha_512,
-        BigInteger sample_count,
-        Map<String, String> custom
+        BigInteger sample_count
 ) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Personal_Data_Disclosure_Request.class);
-
-    public Personal_Data_Disclosure_Request {
-        email_sha_anchor        = copy(email_sha_anchor);
-        phone_number_sha_anchor = copy(phone_number_sha_anchor);
-        sha_512                 = copy(sha_512);
-        sample_count            = sample_count == null ? BigInteger.ZERO : sample_count;
-        custom                  = API_Object.custom_of(custom);
-    }
-
-    public Personal_Data_Disclosure_Request(String local_user_name, byte[] email_sha_anchor, byte[] phone_number_sha_anchor,
-                                            String pii_type, byte[] sha_512, BigInteger sample_count) {
-        this(require(local_user_name, email_sha_anchor, phone_number_sha_anchor), email_sha_anchor,
-             phone_number_sha_anchor, pii_type, sha_512, sample_count, null);
-    }
 
     public static Personal_Data_Disclosure_Request from_json(JsonObject object) {
         return Json_Codec.decode(Personal_Data_Disclosure_Request.class, object);
@@ -146,13 +129,12 @@ public record Personal_Data_Disclosure_Request(
             && Arrays.equals(phone_number_sha_anchor, r.phone_number_sha_anchor)
             && Objects.equals(pii_type, r.pii_type)
             && Arrays.equals(sha_512, r.sha_512)
-            && sample_count.equals(r.sample_count)
-            && custom.equals(r.custom);
+            && sample_count.equals(r.sample_count);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(local_user_name, pii_type, sample_count, custom,
+        return Objects.hash(local_user_name, pii_type, sample_count,
                             Arrays.hashCode(email_sha_anchor), Arrays.hashCode(phone_number_sha_anchor),
                             Arrays.hashCode(sha_512));
     }

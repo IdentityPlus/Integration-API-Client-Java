@@ -32,15 +32,11 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
-import identity.plus.api.json.Secrets;
 
 /**
  * The Service Agent Identity request is used to issue certificates for Service Agents (Clients).
@@ -67,27 +63,13 @@ import identity.plus.api.json.Secrets;
  */
 public record Service_Agent_Identity_Request(
         String service_domain,
-        String agent_name,
-        String authorization,
-        Map<String, String> custom
+        String agent_name
 ) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Service_Agent_Identity_Request.class);
-
-    public Service_Agent_Identity_Request {
-        custom = API_Object.custom_of(custom);
-    }
-
-    public Service_Agent_Identity_Request(String service_domain, String agent_name, String authorization) {
-        this(service_domain, agent_name, authorization, null);
-    }
-
-    public Service_Agent_Identity_Request(String service_domain, String agent_name) {
-        this(service_domain, agent_name, null, null);
-    }
 
     public static Service_Agent_Identity_Request from_json(JsonObject object) {
         return Json_Codec.decode(Service_Agent_Identity_Request.class, object);
@@ -96,7 +78,6 @@ public record Service_Agent_Identity_Request(
     @Override
     public String toString() {
         return "Service_Agent_Identity_Request[service_domain=" + service_domain
-             + ", agent_name=" + agent_name
-             + ", authorization=" + Secrets.redacted(authorization) + "]";
+             + ", agent_name=" + agent_name + "]";
     }
 }

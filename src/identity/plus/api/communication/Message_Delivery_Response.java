@@ -33,10 +33,7 @@
 package identity.plus.api.communication;
 
 import java.math.BigInteger;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 
 import javax.json.JsonObject;
 
@@ -57,23 +54,12 @@ import identity.plus.api.json.Json_Codec;
 public record Message_Delivery_Response(
         Outcome outcome,
         BigInteger message_reference,
-        List<String> failed_recipients,
-        Map<String, String> custom
-) implements API_Response {
+        List<String> failed_recipients) implements API_Response {
 
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Message_Delivery_Response.class);
-
-    public Message_Delivery_Response {
-        failed_recipients = failed_recipients == null ? List.of() : List.copyOf(failed_recipients);
-        custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
-    }
-
-    public Message_Delivery_Response(Outcome outcome, BigInteger message_reference, List<String> failed_recipients) {
-        this(outcome, message_reference, failed_recipients, null);
-    }
 
     public static Message_Delivery_Response from_json(JsonObject object) {
         return Json_Codec.decode(Message_Delivery_Response.class, object);

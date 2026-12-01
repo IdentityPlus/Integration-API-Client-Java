@@ -35,13 +35,11 @@ package identity.plus.api.communication;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -70,26 +68,12 @@ public record Message_Delivery_Request(
         String brief,
         String url,
         String action,
-        Date expiry,
-        Map<String, String> custom
-) implements API_Request {
+        Date expiry) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Message_Delivery_Request.class);
-
-    public Message_Delivery_Request {
-        recipients = recipients == null ? List.of() : List.copyOf(recipients);
-        thumbnail  = thumbnail == null ? null : thumbnail.clone();
-        expiry     = expiry == null ? null : new Date(expiry.getTime());
-        custom     = API_Object.custom_of(custom);
-    }
-
-    public Message_Delivery_Request(List<String> recipients, String subject_line, String impact, byte[] thumbnail,
-                                    String brief, String url, String action, Date expiry) {
-        this(recipients, subject_line, impact, thumbnail, brief, url, action, expiry, null);
-    }
 
     public static Message_Delivery_Request from_json(JsonObject object) {
         return Json_Codec.decode(Message_Delivery_Request.class, object);
@@ -108,13 +92,12 @@ public record Message_Delivery_Request(
             && Objects.equals(brief, m.brief)
             && Objects.equals(url, m.url)
             && Objects.equals(action, m.action)
-            && Objects.equals(expiry, m.expiry)
-            && custom.equals(m.custom);
+            && Objects.equals(expiry, m.expiry);
     }
 
     @Override
     public int hashCode() {
-        return 31 * Objects.hash(recipients, subject_line, impact, brief, url, action, expiry, custom)
+        return 31 * Objects.hash(recipients, subject_line, impact, brief, url, action, expiry)
              + Arrays.hashCode(thumbnail);
     }
 

@@ -32,10 +32,7 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Collections;
-import java.util.Map;
 import java.util.Objects;
-import java.util.TreeMap;
 
 import javax.json.JsonObject;
 
@@ -65,25 +62,12 @@ public record Service_Agent_Identity(
         byte[] p12,
         String password,
         byte[] certificate,
-        byte[] private_key,
-        Map<String, String> custom
-) implements API_Response {
+        byte[] private_key) implements API_Response {
 
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Service_Agent_Identity.class);
-
-    public Service_Agent_Identity {
-        p12         = Secrets.copy(p12);
-        certificate = Secrets.copy(certificate);
-        private_key = Secrets.copy(private_key);
-        custom = custom == null ? Map.of() : Collections.unmodifiableMap(new TreeMap<>(custom));
-    }
-
-    public Service_Agent_Identity(Outcome outcome, byte[] p12, String password, byte[] certificate, byte[] private_key) {
-        this(outcome, p12, password, certificate, private_key, null);
-    }
 
     public static Service_Agent_Identity from_json(JsonObject object) {
         return Json_Codec.decode(Service_Agent_Identity.class, object);
@@ -97,13 +81,12 @@ public record Service_Agent_Identity(
     public boolean equals(Object o) {
         return o instanceof Service_Agent_Identity s
             && outcome == s.outcome
-            && custom.equals(s.custom)
             && Secrets.same(p12, password, certificate, private_key, s.p12, s.password, s.certificate, s.private_key);
     }
 
     @Override
     public int hashCode() {
-        return 31 * Objects.hash(outcome, custom) + Secrets.hash(p12, password, certificate, private_key);
+        return 31 * Objects.hash(outcome) + Secrets.hash(p12, password, certificate, private_key);
     }
 
     @Override

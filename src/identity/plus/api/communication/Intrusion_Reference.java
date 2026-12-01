@@ -32,13 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-import java.util.Objects;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 
@@ -52,23 +48,12 @@ import identity.plus.api.json.Json_Codec;
  *
  * @author Stefan Harsan Farr
  */
-public record Intrusion_Reference(
-        String value,
-        Map<String, String> custom
-) implements API_Request {
+public record Intrusion_Reference(String value) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Intrusion_Reference.class);
-
-    public Intrusion_Reference {
-        custom = API_Object.custom_of(custom);
-    }
-
-    public Intrusion_Reference(String value) {
-        this(Objects.requireNonNull(value, "Intrusion reference must be specified"), null);
-    }
 
     public static Intrusion_Reference from_json(JsonObject object) {
         return Json_Codec.decode(Intrusion_Reference.class, object);

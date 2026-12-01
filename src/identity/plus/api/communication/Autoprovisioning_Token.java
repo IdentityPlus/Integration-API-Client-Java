@@ -32,12 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Response;
 import identity.plus.api.json.Json_Codec;
 import identity.plus.api.json.Secrets;
@@ -57,23 +54,17 @@ import identity.plus.api.json.Secrets;
 public record Autoprovisioning_Token(
         Outcome outcome,
         String managed_service,
-        String token,
-        Map<String, String> custom
-) implements API_Response {
+        String token) implements API_Response {
 
     /**
      * The JSON Name of this response object as returned by the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Autoprovisioning_Token.class);
 
-    public Autoprovisioning_Token {
-        custom = API_Object.custom_of(custom);
-    }
-
     public Autoprovisioning_Token(String managed_service, String token) {
-        this(null, require(managed_service, token), token, null);
+        this(null, managed_service, token);
     }
-
+    
     public static Autoprovisioning_Token from_json(JsonObject object) {
         return Json_Codec.decode(Autoprovisioning_Token.class, object);
     }
@@ -83,11 +74,5 @@ public record Autoprovisioning_Token(
         return "Autoprovisioning_Token[outcome=" + outcome
              + ", managed_service=" + managed_service
              + ", token=" + Secrets.redacted(token) + "]";
-    }
-
-    private static String require(String managed_service, String token) {
-        if (managed_service == null || token == null)
-            throw new NullPointerException("Both, the managed service and the token must be specified");
-        return managed_service;
     }
 }

@@ -32,12 +32,9 @@
  */
 package identity.plus.api.communication;
 
-import java.util.Map;
-
 import javax.json.JsonObject;
 
 import identity.plus.api.Identity_Plus_Utils;
-import identity.plus.api.json.API_Object;
 import identity.plus.api.json.API_Request;
 import identity.plus.api.json.Json_Codec;
 import identity.plus.api.json.Secrets;
@@ -55,23 +52,12 @@ import identity.plus.api.json.Secrets;
  *
  * @author Stefan Harsan Farr
  */
-public record Certificate_Renewal(
-        String secret,
-        Map<String, String> custom
-) implements API_Request {
+public record Certificate_Renewal(String secret) implements API_Request {
 
     /**
      * The JSON Name of this request object as sent to the ReST API
      */
     public static final String JSON_NAME = Identity_Plus_Utils.json_name(Certificate_Renewal.class);
-
-    public Certificate_Renewal {
-        custom = API_Object.custom_of(custom);
-    }
-
-    public Certificate_Renewal(String secret) {
-        this(require(secret), null);
-    }
 
     public static Certificate_Renewal from_json(JsonObject object) {
         return Json_Codec.decode(Certificate_Renewal.class, object);
@@ -80,10 +66,5 @@ public record Certificate_Renewal(
     @Override
     public String toString() {
         return "Certificate_Renewal[secret=" + Secrets.redacted(secret) + "]";
-    }
-
-    private static String require(String secret) {
-        if (secret == null) throw new NullPointerException("The secret must be specified");
-        return secret;
     }
 }
